@@ -70,7 +70,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Initialize-SelfHostDemo.ps
 
 Lệnh này chỉ áp dụng SQL đã chuẩn bị vào database demo cố định. Checksum/danh sách migrations phải khớp; dừng API/web demo và từ chối nếu tunnel đang chạy. SQL/migration lỗi sẽ dừng, không mở Internet. CLI seed Identity và bootstrap admin chạy lặp an toàn, không reset admin đã tồn tại. Không sinh lại secrets khi rerun.
 
-Đọc tài khoản quản trị tại **`.local/self-host-demo/credentials.txt`** trên máy cá nhân; không đưa file lên Git hoặc chia sẻ cho người xem. Tạo tài khoản Requester/Agent có phạm vi phù hợp để người khác trải nghiệm. Database mới ban đầu chỉ có catalog Identity và admin, chưa có bộ Ticket của stack Development. Nếu cần nạp bộ dữ liệu một tuần, dùng cơ chế seed riêng đã có và cấu hình đúng kết nối demo; không chạy lệnh seed dành cho Development rồi kỳ vọng dữ liệu xuất hiện tại đây.
+Đọc tài khoản quản trị tại **`.local/self-host-demo/credentials.txt`** trên máy cá nhân; không đưa file lên Git hoặc chia sẻ cho người xem. Database mới ban đầu chỉ có catalog Identity và admin. Để nạp sẵn 30 tài khoản, 144 Ticket, tổ chức/SLA/thông báo, file MinIO thật và tri thức/sự cố Demo, chạy **`powershell -NoProfile -ExecutionPolicy Bypass -File .\Seed-SelfHostDemo.ps1`** hoặc deploy kèm **`-SeedDemoData`**. Xem [dữ liệu mẫu đầy đủ cho deploy](self-host-demo-data.md); credential của nhóm mới ở `.local/self-host-demo/demo-data/credentials.txt`, admin cũ giữ nguyên. Không chạy script seed Development rồi kỳ vọng dữ liệu xuất hiện tại đây.
 
 ## Chạy mỗi buổi demo
 

@@ -1,4 +1,4 @@
-param([switch]$Local)
+param([switch]$Local, [switch]$SeedDemoData)
 
 . (Join-Path $PSScriptRoot 'deploy/SelfHostDemo.Common.ps1')
 Assert-DemoEngine
@@ -70,6 +70,12 @@ try {
         Write-Output '[4/5] Keeping existing demo data and credentials...'
     }
     Write-Output '[5/5] Starting the application and checking its URL...'
+    if ($SeedDemoData) {
+        # The additive seed needs the API for real attachment uploads. Prepare the
+        # loopback app first; create/check the public URL only after seed succeeds.
+        Invoke-DeployStep 'seed-api-start' (Join-Path $root 'Start-SelfHostDemo.ps1') @()
+        Invoke-DeployStep 'seed-data' (Join-Path $root 'Seed-SelfHostDemo.ps1') @()
+    }
     $arguments = if ($Local) { @() } else { @('-Public') }
     Invoke-DeployStep 'start' (Join-Path $root 'Start-SelfHostDemo.ps1') $arguments
     if ($Local) { $url = 'http://127.0.0.1:' + [int]$configuration.services.web.ports[0].published }
@@ -94,6 +100,7 @@ if ($completed) {
     Write-Output ''
     Write-Output 'DEPLOY READY'
     Write-Output ('Administrator credentials (private): ' + (Join-Path $demoPrivate 'credentials.txt'))
+    if ($SeedDemoData) { Write-Output ('Demo account credentials (private): ' + (Join-Path $demoPrivate 'demo-data/credentials.txt')) }
     Write-Output 'Keep Docker Desktop running and the computer awake during the demo.'
     Write-Output 'Stop: powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-SelfHostDemo.ps1 -Stop'
     Write-Output ''

@@ -10,6 +10,8 @@
 
 **Demo Internet bằng máy cá nhân, chưa có tên miền:** bật Docker Desktop rồi chạy **`powershell -NoProfile -ExecutionPolicy Bypass -File .\Deploy-SelfHostDemo.ps1`**. Lệnh tự chuẩn bị phần còn thiếu, khởi tạo database demo trống, chạy ứng dụng và in URL HTTPS ở dòng cuối. Stack/data/secrets riêng, không cần Visual Studio/Vite; xem [hướng dẫn](docs/self-host-demo.md).
 
+**Nạp sẵn dữ liệu cho deploy:** thêm `-SeedDemoData` vào lệnh trên, hoặc chạy `powershell -NoProfile -ExecutionPolicy Bypass -File .\Seed-SelfHostDemo.ps1` khi app đã sẵn sàng. [Bộ demo đầy đủ](docs/self-host-demo-data.md) có 30 tài khoản, 144 Ticket, SLA, file MinIO, tri thức/sự cố mẫu; backup và credential riêng, chạy lại giữ dữ liệu đã seed.
+
 **Tự cập nhật sau khi push:** [Auto deploy nhánh develop sau CI xanh](docs/self-host-auto-deploy.md). Cài một lần bằng `Enable-SelfHostAutoDeploy.ps1`; agent chạy trên máy cá nhân, không sửa checkout IDE, giữ URL tunnel/data/secrets và kiểm tra bản mới trước khi ghi phiên bản.
 
 **Chạy hằng ngày:** bật Docker Desktop → `powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-Development.ps1` → terminal khác chạy `npm --prefix fe run dev` → Visual Studio chọn **Container (Dockerfile)** và F5. Script bật hạ tầng + Wiki/AI đã enable, đồng bộ user-secrets và kiểm tra migration; xem [hướng dẫn chạy nhanh](docs/installation-and-running.md#chạy-hằng-ngày-với-visual-studio).
