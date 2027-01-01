@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up .NET 8
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           dotnet-version: '8.0.x'
 
@@ -60,7 +60,7 @@ jobs:
         run: dotnet restore be/be.sln
 
       - name: Set up Node.js for frontend API and SignalR integration tests
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24.x'
           cache: npm
@@ -143,7 +143,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24.x'
           cache: npm
@@ -204,7 +204,7 @@ jobs:
         run: ./be/tests/Run-SelfHostAutoDeployTests.ps1
 
       - name: Set up Node.js for web image acceptance
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24.x'
 
